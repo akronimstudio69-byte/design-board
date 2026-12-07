@@ -1,0 +1,37 @@
+{
+  "name": "design-board",
+  "version": "2.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ui": "vite build --configLoader runner",
+    "build:overlay": "esbuild server/overlay-client.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/overlay.js",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --format=esm --target=node20 --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=dist/server.mjs",
+    "build": "npm run build:ui && npm run build:overlay && npm run build:server"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "html-to-image": "^1.11.13",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.0.2"
+  },
+  "description": "Spatial 1440 + 390 design canvas, live Properties/Code/Tweaks inspector, 8-format Retina PNG 2x export, and numbered pin review inside Antigravity IDE (MCP App).",
+  "license": "MIT",
+  "author": "Akronim Studio",
+  "homepage": "https://plugins-case.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akronimstudio69-byte/design-board.git"
+  }
+}
